@@ -1,8 +1,11 @@
 # M2 EID — Exercice 2 : Intégration de données hétérogènes (Oracle SQL / PL/SQL)
 
-Statut : **phase 2** — import des 4 sources, diagnostic des anomalies, modèle cible créé (non alimenté).
+**Implémentation terminée — validation Oracle en attente.**
+
+Aucun script n'a encore été exécuté sous Oracle (conteneur non démarré : disque plein). Résultats attendus calculés indépendamment par `scripts/reference_check.py` (Python, ne remplace pas un test Oracle).
 
 - Analyse : [docs/ANALYSE.md](docs/ANALYSE.md)
+- Documentation technique : [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md)
 
 ## Prérequis
 1. Copier les 3 fichiers du professeur dans `sources/` (non versionnés, noms inchangés).
@@ -20,19 +23,20 @@ Statut : **phase 2** — import des 4 sources, diagnostic des anomalies, modèle
 
 ## Exécution
 ```
-./run_all.sh        # sortie complète dans results/run_all.log
+./run_all.sh                       # sortie complète dans results/run_all.log
+python3 scripts/reference_check.py # résultats de référence indépendants
 ```
 
 | Script | Rôle | Statut |
 |---|---|---|
-| 01_sources.sql | Exécute le script original du professeur (3 tables) + contrôle 50/131/42 | fait |
-| 02_import_txt.sql + import_pays_langues.ctl | Table `GROUPE_CSV_PAYS_LANGUES`, SQL*Loader UTF-8/CRLF, contrôle 51 | fait |
-| 03_detection_anomalies.sql | Diagnostic A1–A14 (lecture seule) | fait |
-| 04_destination.sql | DI_CONTINENT, DI_PAYS, DI_VILLE, DI_MAP_CORRECTION, DI_LOG_ANOMALIE | fait (vide) |
-| 05_nettoyage.sql | Règles de standardisation | à faire |
-| 06_integration_plsql.sql | Alimentation journalisée | à faire |
-| 07_analyses.sql | Comptages, ROLLUP, CUBE | à faire |
-| 08_validation.sql | Contrôles de cohérence | à faire |
+| 01_sources.sql | Exécute le script original du professeur (3 tables) + contrôle 50/131/42 | écrit, non exécuté |
+| 02_import_txt.sql + import_pays_langues.ctl | Table `GROUPE_CSV_PAYS_LANGUES`, SQL*Loader UTF-8/CRLF, contrôle 51 | écrit, non exécuté |
+| 03_detection_anomalies.sql | Diagnostic A1–A14 (lecture seule) | écrit, non exécuté |
+| 04_destination.sql | DI_CONTINENT, DI_PAYS, DI_VILLE, DI_MAP_CORRECTION, DI_LOG_ANOMALIE | écrit, non exécuté |
+| 05_nettoyage.sql | Fonctions DI_NORM/DI_CLEAN, 30 correspondances justifiées | écrit, non exécuté |
+| 06_integration_plsql.sql | Procédures PL/SQL + DI_P_MAIN (MERGE, journal) | écrit, non exécuté |
+| 07_analyses.sql | 2.2.1 + ROLLUP + CUBE (GROUPING_ID) | écrit, non exécuté |
+| 08_validation.sql | Contrôles OK/KO + reproductibilité | écrit, non exécuté |
 
 ## Choix techniques
 - Sources jamais modifiées : 01 exécute le fichier original tel quel.
