@@ -34,7 +34,7 @@ python3 scripts/reference_check.py # résultats de référence indépendants
 | 02_import_txt.sql + import_pays_langues.ctl | Table `GROUPE_CSV_PAYS_LANGUES`, SQL*Loader UTF-8/CRLF, contrôle 51 | écrit, non exécuté |
 | 03_detection_anomalies.sql | Diagnostic A1–A14 (lecture seule) | écrit, non exécuté |
 | 04_destination.sql | DI_CONTINENT, DI_PAYS, DI_VILLE, DI_MAP_CORRECTION, DI_LOG_ANOMALIE | écrit, non exécuté |
-| 05_nettoyage.sql | Fonctions DI_NORM/DI_CLEAN, 30 correspondances justifiées | écrit, non exécuté |
+| 05_nettoyage.sql | Fonctions DI_NORM/DI_CLEAN, 30 correspondances justifiées (26 corrections, 4 cas ambigus) | écrit, non exécuté |
 | 06_integration_plsql.sql | Procédures PL/SQL + DI_P_MAIN (MERGE, journal) | écrit, non exécuté |
 | 07_analyses.sql | 2.2.1 + ROLLUP + CUBE (GROUPING_ID) | écrit, non exécuté |
 | 08_validation.sql | Contrôles OK/KO + reproductibilité | écrit, non exécuté |

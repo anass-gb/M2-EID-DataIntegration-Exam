@@ -78,6 +78,8 @@ END;
 /
 
 -- Résolution d'un nom de pays brut vers la clé DI_PAYS.NOM_FR_CLE.
+-- Recherche limitée au référentiel S3/S4 (STATUT = 'VALIDE') : un pays ajouté par DI_P_PAYS_GEO lors d'une
+-- exécution précédente reste INCONNU, ce qui garantit un journal identique à chaque relance.
 -- o_regle : IDENTIQUE, ORTHOGRAPHE/LANGUE/VARIANTE (table de correspondance), LANGUE_REF (nom anglais S4/S3),
 --           ABREVIATION (code pays), AMBIGU, INCONNU (absent des référentiels), VIDE.
 CREATE OR REPLACE PROCEDURE DI_RESOUDRE_PAYS(p_brut VARCHAR2, o_cle OUT VARCHAR2, o_regle OUT VARCHAR2, o_justif OUT VARCHAR2) IS
@@ -90,12 +92,12 @@ BEGIN
   IF v_regle IS NOT NULL THEN
     o_cle := v_corr; o_regle := v_regle; o_justif := v_justif; RETURN;
   END IF;
-  SELECT MAX(NOM_FR_CLE) INTO o_cle FROM DI_PAYS WHERE NOM_FR_CLE = v_cle;
+  SELECT MAX(NOM_FR_CLE) INTO o_cle FROM DI_PAYS WHERE STATUT = 'VALIDE' AND NOM_FR_CLE = v_cle;
   IF o_cle IS NOT NULL THEN o_regle := 'IDENTIQUE'; RETURN; END IF;
-  SELECT MAX(NOM_FR_CLE) INTO o_cle FROM DI_PAYS WHERE DI_NORM(NOM_EN) = v_cle;
+  SELECT MAX(NOM_FR_CLE) INTO o_cle FROM DI_PAYS WHERE STATUT = 'VALIDE' AND DI_NORM(NOM_EN) = v_cle;
   IF o_cle IS NOT NULL THEN o_regle := 'LANGUE_REF'; o_justif := 'Nom anglais du référentiel (S3/S4)'; RETURN; END IF;
   IF LENGTH(v_cle) <= 3 THEN
-    SELECT MAX(NOM_FR_CLE) INTO o_cle FROM DI_PAYS WHERE v_cle IN (CODE_PAYS, CODE_ALT);
+    SELECT MAX(NOM_FR_CLE) INTO o_cle FROM DI_PAYS WHERE STATUT = 'VALIDE' AND v_cle IN (CODE_PAYS, CODE_ALT);
     IF o_cle IS NOT NULL THEN o_regle := 'ABREVIATION'; o_justif := 'Code pays du référentiel (S3/S4)'; RETURN; END IF;
   END IF;
   o_cle := v_cle; o_regle := 'INCONNU';

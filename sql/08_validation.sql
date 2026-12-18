@@ -52,6 +52,8 @@ ORDER BY NLSSORT(NOM_FR, 'NLS_SORT=FRENCH');
 
 PROMPT ===== V4. Reproductibilité : empreinte des tables avant / après relance de DI_P_MAIN =====
 DECLARE
+  avant NUMBER;
+  apres NUMBER;
   FUNCTION empreinte RETURN NUMBER IS h NUMBER;
   BEGIN
     SELECT (SELECT NVL(SUM(ORA_HASH(ID_CONTINENT||'|'||NOM)), 0) FROM DI_CONTINENT)
@@ -61,7 +63,6 @@ DECLARE
     INTO h FROM DUAL;
     RETURN h;
   END;
-  avant NUMBER; apres NUMBER;
 BEGIN
   avant := empreinte;
   DI_P_MAIN;

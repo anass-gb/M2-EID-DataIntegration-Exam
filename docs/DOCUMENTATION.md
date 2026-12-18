@@ -31,7 +31,7 @@ DI_STG_VILLE      table de travail : 1 ligne par occurrence S1/S2 + décision AC
 | 2 | 02 | Table S4 + SQL*Loader (`CHARACTERSET UTF8`, `STR X'0D0A'`), contrôle 51 |
 | 3 | 03 | Diagnostic A1–A14 en lecture seule |
 | 4 | 04 | Création du modèle cible |
-| 5 | 05 | Fonctions de standardisation + 30 correspondances justifiées |
+| 5 | 05 | Fonctions de standardisation + 30 correspondances justifiées (26 corrections, 4 cas ambigus) |
 | 6 | 06 | Procédures PL/SQL, `DI_P_MAIN` exécutée deux fois (idempotence) |
 | 7 | 07 | Analyses 2.2.1 et 2.2.2 |
 | 8 | 08 | Contrôles OK/KO + test de reproductibilité |
@@ -71,7 +71,7 @@ Priorité des sources : **S4** (51 pays, FR/EN/AR) = référentiel maître ; **S
 |---|---|
 | `DI_LOG` | Insertion d'une ligne de journal |
 | `DI_MAPPER` (05) | Recherche d'une correspondance explicite |
-| `DI_RESOUDRE_PAYS` | Nom brut → clé pays : correspondance > nom FR > nom EN > code > INCONNU |
+| `DI_RESOUDRE_PAYS` | Nom brut → clé pays : correspondance > nom FR > nom EN > code > INCONNU (référentiel S3/S4 uniquement, `STATUT = 'VALIDE'`) |
 | `DI_P_REFERENTIEL_PAYS` | `MERGE` de S4, puis fusion de S3 (codes divergents → `CODE_ALT`), gestion `NO_DATA_FOUND` / `DUP_VAL_ON_INDEX` |
 | `DI_P_STAGING_VILLES` | Décision ligne à ligne pour S1 puis S2, journalisation |
 | `DI_P_PAYS_GEO` | `MERGE` des pays présents seulement dans S1/S2 (`A_VERIFIER`, sans code), calcul de `SOURCES` |
@@ -80,7 +80,7 @@ Priorité des sources : **S4** (51 pays, FR/EN/AR) = référentiel maître ; **S
 | `DI_P_CONTROLES` | Signalements finaux + garde-fou anti-doublon |
 | `DI_P_MAIN` | Orchestration, `COMMIT` final, `ROLLBACK` + relance de l'erreur en cas d'échec |
 
-Ré-exécution : le journal est reconstruit, les tables cibles sont alimentées par `MERGE` → aucune duplication.
+Ré-exécution : le journal est reconstruit, les tables cibles sont alimentées par `MERGE` → aucune duplication. La résolution ignore les pays ajoutés par `DI_P_PAYS_GEO` (`A_VERIFIER`) : ils restent journalisés « hors référentiel » à chaque relance, donc le journal est identique.
 
 ## 6. Requêtes analytiques (07)
 
