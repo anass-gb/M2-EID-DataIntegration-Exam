@@ -115,7 +115,7 @@ FROM GROUPE_VILLEPAYSCONTINENT GROUP BY PAYS ORDER BY continents, PAYS;
 PROMPT A signaler (non corrigé) : RUSSIE est classée ASIE alors qu'elle est transcontinentale.
 
 PROMPT ===== A12. INTER-LIGNES : codes pays S3 vs S4 pour un même pays =====
-SELECT a.nom_fr, a.code code_s3, b.code code_s4,
+SELECT COALESCE(a.nom_fr, b.nom_fr) nom_fr, a.code code_s3, b.code code_s4,
        CASE WHEN a.code IS NULL THEN 'ABSENT_S3' WHEN b.code IS NULL THEN 'ABSENT_S4'
             WHEN a.code <> b.code THEN 'CODE_DIFFERENT'
             WHEN a.nom_en <> b.nom_en THEN 'NOM_EN_DIFFERENT' END anomalie

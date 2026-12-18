@@ -2,10 +2,11 @@
 
 **Implémentation terminée — validation Oracle en attente.**
 
-Aucun script n'a encore été exécuté sous Oracle (conteneur non démarré : disque plein). Résultats attendus calculés indépendamment par `scripts/reference_check.py` (Python, ne remplace pas un test Oracle).
+Aucun script n'a encore été exécuté sous Oracle (conteneur Oracle non démarré faute d'espace disque). Résultats attendus calculés indépendamment par `scripts/reference_check.py` (Python, ne remplace pas un test Oracle).
 
 - Analyse : [docs/ANALYSE.md](docs/ANALYSE.md)
 - Documentation technique : [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md)
+- **Rapport final** : [docs/RAPPORT.md](docs/RAPPORT.md)
 
 ## Prérequis
 1. Copier les 3 fichiers du professeur dans `sources/` (non versionnés, noms inchangés).

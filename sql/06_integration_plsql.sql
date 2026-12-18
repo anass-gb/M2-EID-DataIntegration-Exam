@@ -58,11 +58,13 @@ BEGIN
       END IF;
     EXCEPTION
       WHEN NO_DATA_FOUND THEN
-        INSERT INTO DI_PAYS (CODE_PAYS, NOM_FR, NOM_FR_CLE, NOM_EN, SOURCES)
-        VALUES (r.code, UPPER(TRIM(r.nom_fr)), r.cle, TRIM(r.nom_en), 'S3');
-        DI_LOG('S3', r.code, 'ID', 'INTER_LIG', 'PAYS_ABSENT_S4', r.nom_fr, NULL, 'SIGNALE', 'Pays présent en S3 uniquement ; intégré sans nom arabe');
-      WHEN DUP_VAL_ON_INDEX THEN
-        DI_LOG('S3', r.code, 'ID', 'INTER_LIG', 'CODE_PAYS_CONFLIT', r.code, NULL, 'REJETE', 'Code déjà attribué à un autre pays');
+        BEGIN
+          INSERT INTO DI_PAYS (CODE_PAYS, NOM_FR, NOM_FR_CLE, NOM_EN, SOURCES)
+          VALUES (r.code, UPPER(TRIM(r.nom_fr)), r.cle, TRIM(r.nom_en), 'S3');
+          DI_LOG('S3', r.code, 'ID', 'INTER_LIG', 'PAYS_ABSENT_S4', r.nom_fr, NULL, 'SIGNALE', 'Pays présent en S3 uniquement ; intégré sans nom arabe');
+        EXCEPTION WHEN DUP_VAL_ON_INDEX THEN
+          DI_LOG('S3', r.code, 'ID', 'INTER_LIG', 'CODE_PAYS_CONFLIT', r.code, NULL, 'REJETE', 'Code déjà attribué à un autre pays');
+        END;
     END;
   END LOOP;
 
@@ -280,7 +282,7 @@ BEGIN
   END IF;
 
   -- Garde-fous d'intégrité : doublons sur clés métier
-  SELECT COUNT(*) INTO v_nb FROM (SELECT DI_NORM(NOM), ID_PAYS FROM DI_VILLE GROUP BY DI_NORM(NOM), ID_PAYS HAVING COUNT(*) > 1);
+  SELECT COUNT(*) INTO v_nb FROM (SELECT DI_NORM(NOM) k, ID_PAYS FROM DI_VILLE GROUP BY DI_NORM(NOM), ID_PAYS HAVING COUNT(*) > 1);
   IF v_nb > 0 THEN RAISE_APPLICATION_ERROR(-20020, 'Doublons de villes : '||v_nb); END IF;
 END;
 /
