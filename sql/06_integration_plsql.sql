@@ -83,7 +83,7 @@ END;
 -- o_regle : IDENTIQUE, ORTHOGRAPHE/LANGUE/VARIANTE (table de correspondance), LANGUE_REF (nom anglais S4/S3),
 --           ABREVIATION (code pays), AMBIGU, INCONNU (absent des référentiels), VIDE.
 CREATE OR REPLACE PROCEDURE DI_RESOUDRE_PAYS(p_brut VARCHAR2, o_cle OUT VARCHAR2, o_regle OUT VARCHAR2, o_justif OUT VARCHAR2) IS
-  v_corr VARCHAR2(60); v_regle VARCHAR2(30); v_justif VARCHAR2(200);
+  v_corr VARCHAR2(60); v_regle VARCHAR2(30); v_justif VARCHAR2(400);
   v_cle  VARCHAR2(60) := DI_NORM(p_brut);
 BEGIN
   o_cle := NULL; o_regle := NULL; o_justif := NULL;
@@ -106,8 +106,8 @@ END;
 
 -- 2. Occurrences ville/pays de S1 et S2 : nettoyage, contrôle, décision ligne par ligne, journalisation.
 CREATE OR REPLACE PROCEDURE DI_P_STAGING_VILLES IS
-  v_ville VARCHAR2(60); v_vregle VARCHAR2(30); v_vjustif VARCHAR2(200);
-  v_pcle  VARCHAR2(60); v_pregle VARCHAR2(30); v_pjustif VARCHAR2(200);
+  v_ville VARCHAR2(60); v_vregle VARCHAR2(30); v_vjustif VARCHAR2(400);
+  v_pcle  VARCHAR2(60); v_pregle VARCHAR2(30); v_pjustif VARCHAR2(400);
   v_ref   VARCHAR2(60); v_nb NUMBER; v_decision VARCHAR2(10); v_type VARCHAR2(10);
 BEGIN
   DELETE FROM DI_STG_VILLE;
@@ -144,7 +144,7 @@ BEGIN
         v_nb := 0; v_ref := NULL;
         FOR c IN (SELECT DISTINCT s.PAYS FROM GROUPE_VILLEPAYSCONTINENT s
                   WHERE DI_NORM(s.VILLE) = DI_NORM(v_ville)) LOOP
-          DECLARE c_cle VARCHAR2(60); c_r VARCHAR2(30); c_j VARCHAR2(200);
+          DECLARE c_cle VARCHAR2(60); c_r VARCHAR2(30); c_j VARCHAR2(400);
           BEGIN
             DI_RESOUDRE_PAYS(c.PAYS, c_cle, c_r, c_j);
             IF v_ref IS NULL OR v_ref <> c_cle THEN v_nb := v_nb + 1; v_ref := c_cle; END IF;

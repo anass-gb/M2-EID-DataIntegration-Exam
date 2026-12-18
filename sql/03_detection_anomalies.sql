@@ -62,7 +62,7 @@ WHERE TRIM(VILLE) <> UPPER(TRIM(VILLE)) OR TRIM(PAYS) <> UPPER(TRIM(PAYS))
 GROUP BY src, VILLE, PAYS ORDER BY 1, 2;
 
 PROMPT ===== A6. INTRA-COLONNE : variantes d'écriture d'une même ville (même clé hors tirets) =====
-SELECT REPLACE(DI_NORM(VILLE), '-') cle, LISTAGG(DISTINCT '['||VILLE||']', ' ') WITHIN GROUP (ORDER BY VILLE) variantes, COUNT(*) nb
+SELECT REPLACE(DI_NORM(VILLE), '-') cle, LISTAGG(DISTINCT '['||VILLE||']', ' ') WITHIN GROUP (ORDER BY '['||VILLE||']') variantes, COUNT(*) nb
 FROM V_DIAG_VILLES GROUP BY REPLACE(DI_NORM(VILLE), '-')
 HAVING COUNT(DISTINCT VILLE) > 1 ORDER BY 1;
 
@@ -98,7 +98,7 @@ SELECT '['||PAYS||']' pays, srcs, nb,
 FROM m ORDER BY statut, pays;
 
 PROMPT ===== A9. INTER-COLONNES : même ville rattachée à plusieurs pays =====
-SELECT DI_NORM(VILLE) ville, LISTAGG(DISTINCT '['||PAYS||']', ' ') WITHIN GROUP (ORDER BY PAYS) pays_observes,
+SELECT DI_NORM(VILLE) ville, LISTAGG(DISTINCT '['||PAYS||']', ' ') WITHIN GROUP (ORDER BY '['||PAYS||']') pays_observes,
        COUNT(DISTINCT DI_NORM(PAYS)) nb_pays
 FROM V_DIAG_VILLES WHERE PAYS IS NOT NULL
 GROUP BY DI_NORM(VILLE) HAVING COUNT(DISTINCT DI_NORM(PAYS)) > 1 ORDER BY 1;
