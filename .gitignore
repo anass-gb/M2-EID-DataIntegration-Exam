@@ -7,3 +7,6 @@ results/*
 *.bad
 *.dsc
 .env
+
+# Livrables locaux (contiennent les données du professeur)
+livraison/
