@@ -1,2 +1,25 @@
--- 01_sources.sql
--- Statut : NON IMPLEMENTE (phase 1 = cadrage uniquement).
+-- 01_sources.sql : charge les 3 sources SQL en exécutant le script ORIGINAL du professeur (non modifié).
+-- Le script original commence par DROP TABLE (erreur au 1er passage) : erreurs tolérées uniquement ici.
+SET DEFINE OFF
+SET SQLBLANKLINES ON
+WHENEVER SQLERROR CONTINUE
+@@../sources/2026-12-18-DataIntegration_CTRL.sql
+WHENEVER SQLERROR EXIT SQL.SQLCODE
+COMMIT;
+
+PROMPT === Contrôle des volumes sources SQL (attendus : 50 / 131 / 42) ===
+SELECT 'GROUPE_VILLEPAYSCONTINENT' tab, COUNT(*) nb, 50 attendu FROM GROUPE_VILLEPAYSCONTINENT
+UNION ALL SELECT 'GROUPE_VILLESPAYS', COUNT(*), 131 FROM GROUPE_VILLESPAYS
+UNION ALL SELECT 'GROUPE_PAYSCONTINENTS', COUNT(*), 42 FROM GROUPE_PAYSCONTINENTS;
+
+DECLARE
+  n1 NUMBER; n2 NUMBER; n3 NUMBER;
+BEGIN
+  SELECT COUNT(*) INTO n1 FROM GROUPE_VILLEPAYSCONTINENT;
+  SELECT COUNT(*) INTO n2 FROM GROUPE_VILLESPAYS;
+  SELECT COUNT(*) INTO n3 FROM GROUPE_PAYSCONTINENTS;
+  IF n1 <> 50 OR n2 <> 131 OR n3 <> 42 THEN
+    RAISE_APPLICATION_ERROR(-20001, 'Volumes sources incorrects : '||n1||'/'||n2||'/'||n3);
+  END IF;
+END;
+/
