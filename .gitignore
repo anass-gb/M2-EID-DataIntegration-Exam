@@ -1,0 +1,9 @@
+# Fichiers du professeur : jamais publiés
+sources/*
+!sources/.gitkeep
+results/*
+!results/.gitkeep
+*.log
+*.bad
+*.dsc
+.env

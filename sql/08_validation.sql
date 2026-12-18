@@ -1,0 +1,2 @@
+-- 08_validation.sql
+-- Statut : NON IMPLEMENTE (phase 1 = cadrage uniquement).
